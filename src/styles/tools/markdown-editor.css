@@ -1,0 +1,272 @@
+.markdown-editor-pane {
+  width: 100%;
+}
+
+.markdown-splitter {
+  width: 11px;
+  touch-action: none;
+}
+
+.markdown-splitter-grip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+  background: var(--glass-bg-strong);
+  color: var(--accent);
+  box-shadow: 0 4px 14px -6px rgba(15, 58, 54, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.markdown-splitter-grip > span {
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: currentColor;
+}
+
+.markdown-splitter:hover .markdown-splitter-grip,
+.markdown-splitter.dragging .markdown-splitter-grip,
+.markdown-splitter:focus-visible .markdown-splitter-grip {
+  opacity: 1;
+}
+
+.markdown-splitter:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: -3px;
+  border-radius: 7px;
+}
+
+body.is-resizing-markdown-split,
+body.is-resizing-markdown-split * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+@media (min-width: 640px) {
+  .markdown-editor-pane {
+    flex: 0 0 var(--editor-width, 50%);
+    width: auto;
+  }
+
+  .markdown-preview-pane {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+}
+
+/* Markdown Editor Preview Prose Styles */
+.md-preview {
+  line-height: 1.75;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+.md-preview h1,
+.md-preview h2,
+.md-preview h3,
+.md-preview h4 {
+  font-weight: 700;
+  margin-top: 1.4em;
+  margin-bottom: 0.6em;
+  line-height: 1.3;
+}
+.md-preview h1 { font-size: 1.85rem; padding-bottom: 0.3em; border-bottom: 1px solid var(--border-color); }
+.md-preview h2 { font-size: 1.45rem; padding-bottom: 0.25em; border-bottom: 1px solid var(--border-color); }
+.md-preview h3 { font-size: 1.2rem; }
+.md-preview p { margin: 0.8em 0; }
+.md-preview a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.dark .md-preview a { color: #5eead4; }
+.md-preview blockquote {
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  border-left: 3px solid var(--accent-bright);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border-radius: 0 6px 6px 0;
+}
+.md-preview ul { list-style: disc; padding-left: 1.6em; margin: 0.6em 0; }
+.md-preview ol { list-style: decimal; padding-left: 1.6em; margin: 0.6em 0; }
+.md-preview li { margin: 0.25em 0; }
+.md-preview code:not(pre code) {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.18);
+}
+.md-preview pre {
+  margin: 1em 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  overflow-x: auto;
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border);
+}
+.dark .md-preview pre {
+  background: rgba(3, 10, 12, 0.42);
+}
+.md-preview pre code.hljs {
+  background: transparent;
+}
+.md-preview pre code {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 13px;
+  background: transparent;
+  padding: 0;
+}
+.md-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+.md-preview th,
+.md-preview td {
+  border: 1px solid var(--border-color);
+  padding: 8px 12px;
+  text-align: left;
+}
+.md-preview th {
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+.md-preview hr {
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  margin: 1.5em 0;
+}
+.md-preview img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+.md-preview .md-mermaid-block {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  margin: 1em 0;
+  background: var(--bg-subtle);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.md-preview .md-mermaid-block svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Markdown preview: GitHub Dark-compatible syntax palette. Scoped so the
+   light theme and other code surfaces keep their existing highlighting. */
+.dark .md-preview .hljs {
+  color: #d6e6e3;
+  background: transparent;
+}
+
+.dark .md-preview .hljs-doctag,
+.dark .md-preview .hljs-keyword,
+.dark .md-preview .hljs-meta .hljs-keyword,
+.dark .md-preview .hljs-template-tag,
+.dark .md-preview .hljs-template-variable,
+.dark .md-preview .hljs-type,
+.dark .md-preview .hljs-variable.language_ {
+  color: #ff7b72;
+}
+
+.dark .md-preview .hljs-title,
+.dark .md-preview .hljs-title.class_,
+.dark .md-preview .hljs-title.class_.inherited__,
+.dark .md-preview .hljs-title.function_ {
+  color: #d2a8ff;
+}
+
+.dark .md-preview .hljs-attr,
+.dark .md-preview .hljs-attribute,
+.dark .md-preview .hljs-literal,
+.dark .md-preview .hljs-meta,
+.dark .md-preview .hljs-number,
+.dark .md-preview .hljs-operator,
+.dark .md-preview .hljs-selector-attr,
+.dark .md-preview .hljs-selector-class,
+.dark .md-preview .hljs-selector-id,
+.dark .md-preview .hljs-variable {
+  color: #79c0ff;
+}
+
+.dark .md-preview .hljs-meta .hljs-string,
+.dark .md-preview .hljs-regexp,
+.dark .md-preview .hljs-string {
+  color: #a5d6ff;
+}
+
+.dark .md-preview .hljs-built_in,
+.dark .md-preview .hljs-symbol {
+  color: #ffa657;
+}
+
+.dark .md-preview .hljs-comment,
+.dark .md-preview .hljs-code,
+.dark .md-preview .hljs-formula {
+  color: #91a7a3;
+}
+
+.dark .md-preview .hljs-name,
+.dark .md-preview .hljs-selector-tag,
+.dark .md-preview .hljs-subst {
+  color: #7ee787;
+}
+
+.dark .md-preview .hljs-section {
+  color: #79c0ff;
+  font-weight: 700;
+}
+
+.dark .md-preview .hljs-bullet {
+  color: #f2cc60;
+}
+
+.dark .md-preview .hljs-addition {
+  color: #aff5b4;
+  background: rgba(3, 58, 22, 0.7);
+}
+
+.dark .md-preview .hljs-deletion {
+  color: #ffdcd7;
+  background: rgba(103, 6, 12, 0.62);
+}
+
+.dark .md-preview code:not(pre code) {
+  color: #99f6e4;
+  background: rgba(45, 212, 191, 0.1);
+  border: 1px solid rgba(94, 234, 212, 0.13);
+}
+
+.dark .md-preview th {
+  background: rgba(94, 234, 212, 0.075);
+}
+
+.dark .md-preview th,
+.dark .md-preview td,
+.dark .md-preview h1,
+.dark .md-preview h2,
+.dark .md-preview hr {
+  border-color: rgba(153, 246, 228, 0.15);
+}
+
+.dark .md-preview blockquote {
+  background: rgba(45, 212, 191, 0.055);
+}
+
+.dark .md-preview .md-mermaid-block {
+  background: rgba(3, 15, 17, 0.36);
+  border-color: rgba(153, 246, 228, 0.14);
+}

@@ -1,0 +1,33 @@
+/* CodeMirror Full-Height Styling */
+.cm-editor {
+  height: 100% !important;
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 1.65;
+  background-color: transparent;
+  color: var(--text-primary);
+}
+.cm-editor.cm-focused {
+  outline: none !important;
+}
+.cm-gutters {
+  background-color: var(--bg-subtle) !important;
+  border-right: 1px solid var(--glass-border) !important;
+  color: var(--text-muted) !important;
+  user-select: none;
+}
+.cm-activeLine {
+  background-color: var(--accent-soft) !important;
+}
+.cm-activeLineGutter {
+  background-color: transparent !important;
+  color: var(--accent) !important;
+  font-weight: 600;
+}
+.cm-cursor {
+  border-left-color: var(--text-primary) !important;
+}
+.cm-selectionBackground,
+.cm-content ::selection {
+  background-color: rgba(20, 184, 166, 0.24) !important;
+}

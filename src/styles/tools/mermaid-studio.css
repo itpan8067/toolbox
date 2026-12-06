@@ -1,0 +1,237 @@
+/* Blueprint Canvas Grid */
+.canvas-grid {
+  background-color: rgba(247, 252, 251, 0.44);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ccircle cx='12' cy='12' r='1' fill='%23d5e0ec'/%3E%3Ccircle cx='36' cy='36' r='1' fill='%23d5e0ec'/%3E%3Cpath d='M36 9v6M33 12h6M12 33v6M9 36h6' stroke='%23c5d3e3' stroke-width='1' stroke-linecap='square'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+
+.dark .canvas-grid,
+.canvas-grid.dark-canvas {
+  background-color: rgba(5, 17, 19, 0.48);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ccircle cx='12' cy='12' r='1' fill='%23334155'/%3E%3Ccircle cx='36' cy='36' r='1' fill='%23334155'/%3E%3Cpath d='M36 9v6M33 12h6M12 33v6M9 36h6' stroke='%23475569' stroke-width='1' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+
+/* Universal SVG Text Alignment & Wrapping (Light + Dark Modes) */
+#mermaid-output svg .node .nodeLabel,
+#mermaid-output svg .node .label,
+#mermaid-output svg .node foreignObject div {
+  text-align: center;
+  white-space: normal !important;
+  word-break: break-word;
+  line-height: 1.45;
+}
+#mermaid-output svg .cluster-label .nodeLabel,
+#mermaid-output svg .cluster-label span,
+#mermaid-output svg .cluster-label div {
+  text-align: center;
+}
+
+/* Redux Color Theme Custom Mermaid Overrides (No per-node drop-shadow for 60fps zoom/pan) */
+.theme-redux-color svg {
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+}
+.theme-redux-color svg .node {
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  color: #1e293b;
+}
+.theme-redux-color svg .node rect,
+.theme-redux-color svg .node circle,
+.theme-redux-color svg .node ellipse,
+.theme-redux-color svg .node polygon,
+.theme-redux-color svg .node path {
+  stroke-width: 1.5px;
+  rx: 0px;
+  ry: 0px;
+}
+.theme-redux-color svg .node .nodeLabel,
+.theme-redux-color svg .node .label,
+.theme-redux-color svg .node foreignObject div {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  color: inherit;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* Edge Label Badges */
+.theme-redux-color svg .edgeLabel foreignObject {
+  overflow: visible !important;
+}
+.theme-redux-color svg .edgeLabel rect {
+  fill: transparent !important;
+  stroke: none !important;
+  opacity: 0 !important;
+}
+.theme-redux-color svg .edgeLabel .labelBkg {
+  background-color: #cfd5df !important;
+  color: #111827 !important;
+  border-radius: 2px !important;
+  padding: 2px 6px !important;
+  opacity: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.theme-redux-color svg .edgeLabel span,
+.theme-redux-color svg .edgeLabel p {
+  background-color: transparent !important;
+  color: #111827 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Orthogonal Connectors */
+.theme-redux-color svg .flowchart-link:not([style*="stroke"]),
+.theme-redux-color svg .edgePath path:not(.edge-hit-target):not([style*="stroke"]),
+.theme-redux-color svg .edgePaths path:not(.edge-hit-target):not([style*="stroke"]) {
+  stroke: #18181b;
+}
+.theme-redux-color svg .flowchart-link:not(.edge-thickness-thick):not([style*="stroke-width"]),
+.theme-redux-color svg .edgePath path:not(.edge-hit-target):not(.edge-thickness-thick):not([style*="stroke-width"]),
+.theme-redux-color svg .edgePaths path:not(.edge-hit-target):not(.edge-thickness-thick):not([style*="stroke-width"]) {
+  stroke-width: 1.5px;
+}
+.theme-redux-color svg .flowchart-link.edge-thickness-thick:not([style*="stroke-width"]) {
+  stroke-width: 3.5px;
+}
+.theme-redux-color svg .flowchart-link,
+.theme-redux-color svg .edgePath path:not(.edge-hit-target),
+.theme-redux-color svg .edgePaths path:not(.edge-hit-target) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-redux-color svg .marker,
+.theme-redux-color svg marker path {
+  fill: #18181b;
+  stroke: #18181b;
+}
+
+/* Hit Targets & Selection Overlay */
+svg path.edge-hit-target {
+  fill: none !important;
+  stroke: transparent !important;
+  stroke-width: 14px !important;
+  pointer-events: none;
+}
+svg #node-selection-overlay,
+svg #node-selection-overlay * {
+  pointer-events: none !important;
+}
+
+/* Select Mode Cursor & Hit Areas */
+.select-mode #canvas-viewport,
+.select-mode svg,
+.select-mode svg * {
+  cursor: default !important;
+}
+.select-mode svg .node,
+.select-mode svg .node rect,
+.select-mode svg .node polygon,
+.select-mode svg .node circle,
+.select-mode svg .node ellipse,
+.select-mode svg .node path,
+.select-mode svg .cluster,
+.select-mode svg .cluster rect,
+.select-mode svg .cluster-label,
+.select-mode svg .edgeLabel {
+  pointer-events: all !important;
+}
+.select-mode svg path.edge-hit-target {
+  pointer-events: stroke !important;
+}
+.select-mode svg .flowchart-link {
+  pointer-events: none !important;
+}
+
+/* Redux Color Pastel Subgraph Palette (5-Color Cycle) */
+.theme-redux-color svg .cluster {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1e293b;
+}
+.theme-redux-color svg .cluster rect {
+  stroke-width: 1.25px;
+  rx: 0px !important;
+  ry: 0px !important;
+}
+.theme-redux-color svg .cluster[data-cluster-idx="0"] rect { fill: #fdf2ff; stroke: #d98bff; }
+.theme-redux-color svg .cluster[data-cluster-idx="1"] rect { fill: #eefcf9; stroke: #4fd1c5; }
+.theme-redux-color svg .cluster[data-cluster-idx="2"] rect { fill: #f0f9ff; stroke: #38bdf8; }
+.theme-redux-color svg .cluster[data-cluster-idx="3"] rect { fill: #fffbeb; stroke: #f59e0b; }
+.theme-redux-color svg .cluster[data-cluster-idx="4"] rect { fill: #fff1f2; stroke: #fb7185; }
+.theme-redux-color svg .cluster-label foreignObject {
+  overflow: visible !important;
+}
+.theme-redux-color svg .cluster-label .nodeLabel,
+.theme-redux-color svg .cluster-label span,
+.theme-redux-color svg .cluster-label div {
+  font-weight: inherit;
+  font-size: inherit;
+  font-style: inherit;
+  color: inherit;
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  white-space: nowrap !important;
+  text-align: center;
+}
+
+/* Floating Contextual Toolbar */
+.context-toolbar {
+  background: var(--ctx-bg);
+  border: 1px solid var(--ctx-border);
+  border-radius: 1rem;
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    var(--glass-shadow-lg);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  animation: glass-pop-in 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ctx-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: background-color 0.15s, color 0.15s;
+  cursor: pointer;
+}
+.ctx-btn:hover,
+.ctx-btn.active {
+  background: var(--ctx-hover);
+}
+.ctx-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--ctx-divider);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* Rainbow Ring */
+.rainbow-ring {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: conic-gradient(#ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ec4899, #ef4444);
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.rainbow-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: #e8eef5;
+}
