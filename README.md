@@ -1,8 +1,11 @@
 # Toolbox 工具箱
 
-基于 **Vite + React + TypeScript** 构建的在线工具箱，整合 Markdown 编辑、JSON 处理、Mermaid 图表编辑和 IP 纯净度检测等常用功能。
+基于 **Electron + Vite + React + TypeScript** 构建的桌面 / Web 一体化工具箱，整合 Markdown 编辑、JSON 处理、Mermaid 图表编辑和 IP 纯净度检测等常用功能。
 
-项目采用前后端一体化结构：开发环境由 Vite 提供前端服务并代理 API；生产环境先构建静态资源，再由 Fastify 同时托管前端页面和后端接口。
+项目支持 Electron 桌面端与 Web 端双模式运行：
+
+- **Electron 桌面模式**：开发环境加载 Vite 热更新服务与本地 Fastify API；生产及打包模式通过自定义 `toolbox://app` 协议托管 `dist/` 静态资源，并在主进程内通过 Fastify 内存注入处理 `/api/*` 与 `/healthz`，无需开放本地 TCP 端口。
+- **Web 模式**：开发环境由 Vite 提供前端服务并代理 API；生产环境由 Fastify 同时托管前端页面和后端接口。
 
 ## 功能一览
 
@@ -44,6 +47,11 @@
 
 ```text
 .
+├── electron/                   # Electron 桌面端入口与协议桥接
+│   ├── main.cjs                # 主进程窗口、单实例锁与外部链接处理
+│   ├── preload.cjs             # contextIsolation 预加载脚本
+│   ├── protocol-handler.cjs    # toolbox:// 静态资源与 Fastify 内存代理
+│   └── dev.cjs                 # 开发模式等待 Vite/API 就绪并启动 Electron
 ├── public/                     # 公共静态资源
 ├── server/                     # Fastify 服务
 │   ├── routes/                 # 健康检查与 IP 检测路由
@@ -90,7 +98,41 @@ npm ci
 
 `npm ci` 会按照 `package-lock.json` 安装确定版本的依赖。更新依赖或修改 `package.json` 后，可使用 `npm install` 同步锁文件。
 
-## 开发运行
+## Electron 桌面端
+
+### 桌面端开发运行
+
+同时启动后端 Fastify API、前端 Vite 热更新服务，待就绪后自动拉起 Electron 桌面窗口：
+
+```bash
+npm run electron:dev
+```
+
+> 若首次安装 `electron` 二进制下载较慢，可配置镜像后重新下载：
+> ```powershell
+> $env:ELECTRON_MIRROR = "https://npmmirror.com/mirrors/electron/"
+> node node_modules/electron/install.js
+> ```
+
+### 桌面端生产预览
+
+构建前端静态资源后，以内置 Fastify 内存代理模式直接启动 Electron 窗口：
+
+```bash
+npm run electron:start
+```
+
+### 打包桌面安装包
+
+```bash
+# 仅生成免安装解压目录（输出到 release/）
+npm run electron:pack
+
+# 构建完整安装包 / 便携版（输出到 release/）
+npm run electron:build
+```
+
+## 开发运行（Web 模式）
 
 同时启动前端 Vite 开发服务器和后端 Fastify API：
 

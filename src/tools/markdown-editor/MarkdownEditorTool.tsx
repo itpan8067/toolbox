@@ -18,6 +18,7 @@ import 'highlight.js/styles/github.min.css';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import { mermaidRenderManager, type MermaidConfig } from '../../shared/mermaid/mermaidRenderManager';
+import { normalizeMarkdownMermaidLayout } from './mermaidLayout';
 import {
   Bold,
   Code,
@@ -103,7 +104,7 @@ $$
 ## 4. Mermaid 图表
 
 \`\`\`mermaid
-graph LR
+graph TD
   A[Markdown 原文] --> B[Marked + KaTeX]
   B --> C[DOMPurify 安全过滤]
   C --> D[实时预览]
@@ -315,7 +316,8 @@ export function MarkdownEditorTool() {
 
       mermaidTargets.forEach(async ({ pre, code }) => {
         try {
-          const svg = await mermaidRenderManager.render(code, mermaidConfig, {
+          const normalizedCode = normalizeMarkdownMermaidLayout(code);
+          const svg = await mermaidRenderManager.render(normalizedCode, mermaidConfig, {
             idPrefix: 'markdown-mermaid',
             shouldRender: () => renderToken === mermaidRenderToken && pre.isConnected
           });
@@ -381,7 +383,7 @@ export function MarkdownEditorTool() {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Markdown 导出</title>
-<style>body{max-width:860px;margin:32px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;line-height:1.75;color:#1e293b}pre{background:#f6f8fa;padding:14px;border-radius:8px;overflow:auto}code{font-family:Consolas,monospace}table{border-collapse:collapse;width:100%}th,td{border:1px solid #cbd5e1;padding:8px 12px}</style>
+<style>body{max-width:860px;margin:32px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;line-height:1.75;color:#1e293b}pre{background:#f6f8fa;padding:14px;border-radius:8px;overflow:auto}code{font-family:Consolas,monospace}table{border-collapse:collapse;width:100%}th,td{border:1px solid #cbd5e1;padding:8px 12px}.md-mermaid-block{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;margin:1em 0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;overflow-x:auto}.md-mermaid-block svg{display:block;margin:0 auto;max-width:100%;height:auto}.md-mermaid-block foreignObject p{margin:0;line-height:1.35;text-align:center}</style>
 </head>
 <body>${previewRef.current?.innerHTML || renderedHtml}</body>
 </html>`;

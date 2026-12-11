@@ -151,8 +151,11 @@ body.is-resizing-markdown-split * {
 }
 .md-preview .md-mermaid-block {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  padding: 12px;
+  text-align: center;
+  padding: 16px;
   margin: 1em 0;
   background: var(--bg-subtle);
   border: 1px solid var(--glass-border);
@@ -161,8 +164,25 @@ body.is-resizing-markdown-split * {
 }
 
 .md-preview .md-mermaid-block svg {
+  display: block;
+  margin: 0 auto;
   max-width: 100%;
   height: auto;
+}
+
+.md-preview .md-mermaid-block .nodeLabel,
+.md-preview .md-mermaid-block .edgeLabel,
+.md-preview .md-mermaid-block .cluster-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.md-preview .md-mermaid-block foreignObject p {
+  margin: 0;
+  line-height: 1.35;
+  text-align: center;
 }
 
 /* Markdown preview: GitHub Dark-compatible syntax palette. Scoped so the
